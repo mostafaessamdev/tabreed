@@ -183,7 +183,7 @@ function renderContracts(){
     return `<tr>
       <td><b>${esc(c.name)}</b><div style="font-size:11.5px;color:var(--dim)"><span dir="ltr" style="unicode-bidi:isolate">${esc(c.phone)}</span></div></td>
       <td class="n">${c.units}</td>
-      <td>${c.start} <span style="color:var(--dim)">←</span> ${c.end}</td>
+      <td>ينتهي ${c.end}${daysLeft(c)<0?`<div style="font-size:11px;color:var(--dim)">متأخر ${Math.abs(daysLeft(c))} يوم</div>`:''}</td>
       <td class="n">${money(c.value)}</td>
       <td>${c.used} من ${c.allowed}<div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></td>
       <td><span class="badge ${cls}">${txt}</span>${txt==='قرب ينتهي'?`<div style="font-size:11px;color:var(--dim);margin-top:4px">باقي ${daysLeft(c)} يوم</div>`:''}</td>
